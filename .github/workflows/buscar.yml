@@ -46,13 +46,16 @@ jobs:
 
       - name: "Avisar de apartamentos nuevos (crea un issue con notificación de GitHub)"
         if: github.event_name != 'push'
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           f="data/nuevos_$(date +%F).txt"
           if [ -f "$f" ]; then
             n=$(head -1 "$f" | grep -o '[0-9]\+' | head -1)
-            gh issue create --title "🆕 $n apartamentos nuevos ($(date +%F))" --body-file "$f"
+            head -c 60000 "$f" > /tmp/cuerpo.txt
+            printf '\n\nTablero: https://%s.github.io/%s/\n' "${GITHUB_REPOSITORY_OWNER}" "${GITHUB_REPOSITORY#*/}" >> /tmp/cuerpo.txt
+            gh issue create --title "🆕 $n apartamentos nuevos ($(date +%F))" --body-file /tmp/cuerpo.txt
           fi
 
       - name: Preparar la página

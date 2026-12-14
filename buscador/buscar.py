@@ -344,6 +344,7 @@ def main():
         old = next((prev[i] for i in p["ids"] if i in prev), None)
         p["primera_vez"] = old["primera_vez"] if old else HOY
         p["key"] = old["key"] if old else p["ids"][0]
+        p["_nuevo"] = old is None and bool(prev)  # en la primera corrida nada cuenta como "nuevo"
         if old and old.get("precio") and p["precio"] < old["precio"]:
             p["bajo_precio_desde"] = old["precio"]
         p["vigente"] = True
@@ -359,7 +360,7 @@ def main():
             if p["key"] not in {q["key"] for q in inm}:
                 inm.append(p)
     inm.sort(key=lambda x: (not x.get("vigente", True), x["precio_m2"]))
-    nuevos = [p for p in inm if p["primera_vez"] == HOY and p.get("vigente")]
+    nuevos = [p for p in inm if p.pop("_nuevo", False) and p.get("vigente")]
     json.dump(dict(actualizado=datetime.datetime.now().isoformat(timespec="minutes"), criterios=dict(precio_max=PRECIO_MAX, area_min=AREA_MIN),
                    inmuebles=inm), open(prev_path, "w"), ensure_ascii=False, indent=1)
     escribir_salidas(outdir, inm, nuevos)
