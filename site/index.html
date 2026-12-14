@@ -86,7 +86,8 @@ details summary{cursor:pointer;font-size:14px;color:var(--mut)}
  .c{padding:12px;gap:6px}.c h3{font-size:19px}.pm b{font-size:18px}
  .t{font-size:12px}.facts{font-size:14px}.links{font-size:13px}
  .st{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.st button{min-height:38px;padding:4px 2px;font-size:12px}
- .row button,.row a{min-height:36px;font-size:13px;padding:4px 10px}
+ .row{flex-wrap:nowrap}.row button,.row a{flex:1;justify-content:center;min-height:36px;font-size:13px;padding:4px 6px}
+ .cm{padding-top:4px}.cm:not(:has(p)):has(.add[hidden]){display:none}
  .cm input,.cm button{min-height:38px;padding:6px 8px}
 }
 </style>
@@ -186,8 +187,8 @@ function card(p){
   <div class="links">${p.avisos.map(a=>`<a href="${esc(safe(a.url))}" target="_blank" rel="noopener">${esc(a.fuente)} · ${esc(a.anunciante||'ver aviso')}${a.whatsapp||a.telefono?' · '+esc(a.whatsapp||a.telefono):''}${p.avisos.length>1?' · '+M(a.precio)+(a.motivo?' ('+esc(a.motivo)+')':''):''}</a>`).join('')}</div>
   ${p.descripcion?`<details><summary>Descripción</summary><p style="font-size:14px;margin:6px 0 0">${esc(p.descripcion)}</p></details>`:''}
   <div class="st">${ESTADOS.map(([k,l])=>`<button data-s="${k}" aria-pressed="${st===k}">${l}</button>`).join('')}</div>
-  <div class="row"><button data-copy>Copiar para WhatsApp</button>${num?`<a href="https://wa.me/57${esc(num.slice(-10))}" target="_blank" rel="noopener">WhatsApp anunciante</a>`:''}</div>
-  <div class="cm">${cms}<form class="add"><input placeholder="Comentario" aria-label="Comentario" maxlength="400"><button>Agregar</button></form></div>
+  <div class="row"><button data-copy>Copiar WhatsApp</button><button data-cmt type="button">Comentar</button>${num?`<a href="https://wa.me/57${esc(num.slice(-10))}" target="_blank" rel="noopener">Escribir</a>`:''}</div>
+  <div class="cm">${cms}<form class="add" hidden><input placeholder="Comentario" aria-label="Comentario" maxlength="400"><button>Agregar</button></form></div>
   </article>`;
 }
 function render(){
@@ -220,6 +221,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;try{localStorage.setItem('tab',tab)}catch(_){ }render();return}
   const c=e.target.closest('.c');if(!c)return;const k=c.dataset.k;const p=D.find(x=>x.key===k);
   const s=e.target.closest('[data-s]');if(s){const cur=(S[k]||{}).estado;save(k,{estado:cur===s.dataset.s?'':s.dataset.s});return}
+  if(e.target.closest('[data-cmt]')){const f=c.querySelector('.add');f.hidden=!f.hidden;if(!f.hidden)f.querySelector('input').focus();return}
   if(e.target.closest('[data-copy]')){navigator.clipboard.writeText(wa(p)).then(()=>{e.target.textContent='Copiado ✓'},()=>{e.target.textContent='No se pudo copiar'})}
 });
 document.addEventListener('submit',e=>{
