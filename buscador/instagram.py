@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Instagram por hashtags (API oficial de Meta: IG Hashtag Search).
+"""Instagram por hashtags y por cuentas (API oficial de Meta: IG Hashtag Search y Business Discovery).
+
+Cuentas a seguir: data/ig_cuentas.txt, un usuario por línea.
 
 Necesita dos secretos del repositorio (Settings → Secrets and variables → Actions):
   IG_USER_ID  id de tu cuenta profesional de Instagram (número)
@@ -71,6 +73,14 @@ def analizar(media):
         publicado=(media.get("timestamp") or "")[:10], descripcion=cap[:600], amen_txt=cap)
 
 
+def cuentas(out):
+    """Usuarios de Instagram a seguir, uno por línea en data/ig_cuentas.txt (con o sin @; # = comentario)."""
+    path = os.path.join(out, "ig_cuentas.txt")
+    if not os.path.exists(path):
+        return []
+    return [l.split("#")[0].strip().lstrip("@") for l in open(path) if l.split("#")[0].strip()]
+
+
 def main():
     out = sys.argv[1]
     path = os.path.join(out, "instagram.json")
@@ -91,6 +101,18 @@ def main():
                         nuevos[x["id"]] = x
         except Exception as e:
             print("Instagram", tag, "error:", e, file=sys.stderr)
+    # Cuentas profesionales (inmobiliarias, agentes) que publican sin hashtags: Business Discovery
+    for cuenta in cuentas(out):
+        try:
+            campos = f"business_discovery.username({cuenta}){{username,media.limit(30){{id,caption,permalink,timestamp,media_type,media_url}}}}"
+            bd = api(uid, fields=campos)["business_discovery"]
+            for m in bd.get("media", {}).get("data", []):
+                m.setdefault("username", bd.get("username"))
+                x = analizar(m)
+                if x:
+                    nuevos[x["id"]] = x
+        except Exception as e:
+            print("Instagram cuenta", cuenta, "error:", e, file=sys.stderr)
     corte = (datetime.date.today() - datetime.timedelta(days=60)).isoformat()
     todos = {x["id"]: x for x in prev if (x.get("publicado") or "9999") >= corte}
     todos.update(nuevos)
