@@ -27,6 +27,12 @@ create policy "estado: leer"   on estado   for select to authenticated using (es
 create policy "estado: crear"  on estado   for insert to authenticated with check (es_miembro());
 create policy "estado: editar" on estado   for update to authenticated using (es_miembro()) with check (es_miembro());
 
+-- Permisos para los usuarios que inician sesión (las reglas de arriba deciden quién puede)
+grant usage on schema public to authenticated;
+grant select, insert, update on public.estado to authenticated;
+grant select on public.miembros to authenticated;
+grant execute on function public.es_miembro() to authenticated;
+
 -- Cambios en vivo entre los dos teléfonos
 alter publication supabase_realtime add table estado;
 
