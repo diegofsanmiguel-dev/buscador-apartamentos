@@ -98,9 +98,10 @@ details summary{cursor:pointer;font-size:14px;color:var(--mut)}
 </div></div>
 <main><div class="w">
 <form id="login" hidden style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
-<span>Para marcar estados y comentar, entra con tu correo:</span>
+<span>Para marcar estados y comentar, entra con tu correo y contraseña (o deja la contraseña vacía y te mando un enlace):</span>
 <input type="email" id="email" placeholder="tu@correo.com" required autocomplete="email">
-<button>Enviarme el enlace</button><span id="lmsg"></span>
+<input type="password" id="pass" placeholder="Contraseña" autocomplete="current-password">
+<button>Entrar</button><span id="lmsg"></span>
 </form>
 <p class="msg" id="msg">Cargando apartamentos…</p>
 <div class="grid" id="grid"></div>
@@ -205,8 +206,10 @@ document.addEventListener('submit',e=>{
 ['#fb','#ord','#vec','#f_ant',...AM.map(([k])=>'#f_'+k)].forEach(s=>$(s).addEventListener('change',render));
 $('#reset').addEventListener('click',()=>{$('#fb').value='';$('#f_ant').value='';AM.forEach(([k])=>$('#f_'+k).value=k==='ascensor'?'si':'');$('#vec').checked=false;render()});
 $('#login').addEventListener('submit',async e=>{e.preventDefault();e.stopPropagation();if(!sb)return;
-  const {error}=await sb.auth.signInWithOtp({email:$('#email').value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
-  $('#lmsg').textContent=error?'Error: '+error.message:'Listo: revisa tu correo y abre el enlace en este mismo aparato.'});
+  const email=$('#email').value.trim(),pw=$('#pass').value;
+  if(pw){const {error}=await sb.auth.signInWithPassword({email,password:pw});$('#lmsg').textContent=error?'Error: '+(error.message==='Invalid login credentials'?'correo o contraseña incorrectos':error.message):'';return}
+  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+  $('#lmsg').textContent=error?'Error: '+(/rate limit/i.test(error.message)?'Supabase ya mandó muchos correos esta hora; usa contraseña o intenta más tarde.':error.message):'Listo: revisa tu correo y abre el enlace en este mismo aparato.'});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
   D=j.inmuebles;ultima=D.reduce((m,p)=>p.primera_vez>m?p.primera_vez:m,'');primera=D.reduce((m,p)=>p.primera_vez<m?p.primera_vez:m,ultima);
   const vig=D.filter(p=>p.vigente!==false&&!p.barrio.startsWith('Vecino')&&p.ascensor);
