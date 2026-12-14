@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T17:51",
+ "actualizado": "2026-12-14T18:04",
  "criterios": {
   "precio_max": 1050000000,
   "area_min": 110
@@ -1533,6 +1533,56 @@
    "rango_antiguedad": "Más de 30 años"
   },
   {
+   "fuente": "Metrocuadrado",
+   "id": "MC-20610-M7286680",
+   "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-bella-suiza-3-habitaciones-3-banos-2-garajes/20610-M7286680",
+   "titulo": "Venta de Apartamento en Bella suiza - Bogotá D.C. - 20610-M7286680",
+   "barrio_portal": "Bella Suiza",
+   "precio": 640000000.0,
+   "area": 116.26,
+   "area_construida": 116.26,
+   "hab": 3.0,
+   "banos": 3.0,
+   "park": 2.0,
+   "admin": 1125000.0,
+   "piso": null,
+   "antiguedad": "Más de 20 años",
+   "estrato": "5",
+   "lat": "4.70908",
+   "lon": "-74.03084",
+   "direccion": null,
+   "anunciante": "REMAX",
+   "tipo_anunciante": null,
+   "telefono": "0000000000",
+   "whatsapp": null,
+   "img": "https://multimedia.metrocuadrado.com/20610-M7286680/20610-M7286680_1_h.jpg",
+   "publicado": null,
+   "descripcion": "Apartamento en Venta, Con un área total de 116.26 metros cuadrados, distribuida en un solo piso, esta propiedad usada se encuentra en excelente estado y cuenta con un diseño funcional. El apartamento ofrece, el hall de entrada, 3 espaciosas habitaciones y 3 baños, El área social es amplia, la habitación principal con closet y baño privado, dos habitación amplias habitaciones, baño completo que comparten las dos habitaciones, baño de visitantes completo, cocina cerrada con excelentes acabados y barra con sillas, la sala con chimenea, comedor con ventanales muy iluminado, encontramos el estudio ",
+   "barrio": "Bella Suiza",
+   "ascensor": true,
+   "club_house": null,
+   "conjunto": null,
+   "piscina": null,
+   "precio_m2": 5504903,
+   "ids": [
+    "MC-20610-M7286680"
+   ],
+   "avisos": [
+    {
+     "fuente": "Metrocuadrado",
+     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-bella-suiza-3-habitaciones-3-banos-2-garajes/20610-M7286680",
+     "anunciante": "REMAX",
+     "whatsapp": null,
+     "telefono": "0000000000",
+     "precio": 640000000.0
+    }
+   ],
+   "primera_vez": "2026-12-14",
+   "key": "MC-20610-M7286680",
+   "vigente": true,
+   "rango_antiguedad": "Más de 15-20 años"
+  },
+  {
    "fuente": "Fincaraíz",
    "id": "FR-192467290",
    "url": "https://www.fincaraiz.com.co/apartamento-en-venta-en-bella-suiza-bogota/192467290",
@@ -1993,8 +2043,8 @@
    "direccion": "CL 135A 10B 45",
    "anunciante": "Stay Home Inmobiliaria",
    "tipo_anunciante": "inmobiliaria",
-   "telefono": "3180171215",
-   "whatsapp": "3180171215",
+   "telefono": "3042006662",
+   "whatsapp": "3042006662",
    "img": "https://cdn2.infocasas.com.uy/repo/img/6b099e5bd9df1_infocdn__gr191783920260508121602png.png",
    "publicado": "2026-06-02",
    "descripcion": "Amplio y elegante apartamento en venta en Lisboa, Usaquén, ubicado en un exclusivo sector residencial de alta valorización, reconocido por su tranquilidad, seguridad y excelente ubicación. Con 145 m² de área privada, este inmueble ofrece espacios cómodos y funcionales para toda la familia. Se encuentra en un segundo piso y cuenta con 5 alcobas con clóset, 4 baños, amplia sala-comedor con excelente iluminación natural y cocina integral equipada con horno. Además, dispone de calentador, citófono y zona de lavandería independiente, brindando mayor comodidad y practicidad. Incluye 2 garajes cubier",
@@ -2006,10 +2056,10 @@
    "precio_m2": 5655172,
    "ids": [
     "FR-193829874",
-    "MC-20706-M6653587",
     "MC-11104-M6591185",
-    "MC-874-M7136999",
-    "MC-19578-M7150551"
+    "MC-20706-M6653587",
+    "MC-19578-M7150551",
+    "MC-874-M7136999"
    ],
    "avisos": [
     {
@@ -2022,14 +2072,6 @@
     },
     {
      "fuente": "Metrocuadrado",
-     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-lisboa-5-habitaciones-4-banos-2-garajes/20706-M6653587",
-     "anunciante": "STAY HOME INMOBILIARIA",
-     "whatsapp": "3180171215",
-     "telefono": "3180171215",
-     "precio": 820000000.0
-    },
-    {
-     "fuente": "Metrocuadrado",
      "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-lisboa-5-habitaciones-4-banos-2-garajes/11104-M6591185",
      "anunciante": "MARTIN SIABATTO HOME INMOBILIARIA SAS",
      "whatsapp": "3042006662",
@@ -2038,10 +2080,10 @@
     },
     {
      "fuente": "Metrocuadrado",
-     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-lisboa-5-habitaciones-4-banos-2-garajes/874-M7136999",
-     "anunciante": "A5 Asesorias e Inversiones Inmobiliarias",
-     "whatsapp": "3204101615",
-     "telefono": "3204101615",
+     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-lisboa-5-habitaciones-4-banos-2-garajes/20706-M6653587",
+     "anunciante": "STAY HOME INMOBILIARIA",
+     "whatsapp": "3180171215",
+     "telefono": "3180171215",
      "precio": 820000000.0
     },
     {
@@ -2050,6 +2092,14 @@
      "anunciante": "WILLIAM ROMERO",
      "whatsapp": "3164670437",
      "telefono": "3164670437",
+     "precio": 820000000.0
+    },
+    {
+     "fuente": "Metrocuadrado",
+     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-lisboa-5-habitaciones-4-banos-2-garajes/874-M7136999",
+     "anunciante": "A5 Asesorias e Inversiones Inmobiliarias",
+     "whatsapp": "3204101615",
+     "telefono": "3204101615",
      "precio": 820000000.0
     }
    ],
@@ -4481,9 +4531,9 @@
   },
   {
    "fuente": "Metrocuadrado",
-   "id": "MC-2123-M3086786",
-   "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-contador-3-habitaciones-3-banos-2-garajes/2123-M3086786",
-   "titulo": "Venta de Apartamento en Recodo del country - Bogotá D.C. - 2123-M3086786",
+   "id": "MC-2123-M3073613",
+   "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-bella-suiza-3-habitaciones-3-banos-2-garajes/2123-M3073613",
+   "titulo": "Venta de Apartamento en Recodo del country - Bogotá D.C. - 2123-M3073613",
    "barrio_portal": "Recodo Del Country",
    "precio": 750000000.0,
    "area": 120.0,
@@ -4502,7 +4552,7 @@
    "tipo_anunciante": null,
    "telefono": "3106742123",
    "whatsapp": "3106742123",
-   "img": "https://multimedia.metrocuadrado.com/2123-M3086786/2123-M3086786_1_h.jpg",
+   "img": "https://multimedia.metrocuadrado.com/2123-M3073613/2123-M3073613_21_h.jpg",
    "publicado": null,
    "descripcion": "Apartamento EXTERIOR, con potencial para REMODELAR espacios, es iluminado, y su ubicación y ventanas Piso-techo le permite tener luz natural al igual. Tiene cuarto y baño de mpleada, chimenea, estudio, garajes y depósito. Ubicado en sector residencial y recursivo como colegios, unibosque, clinica, centros comerciales y cadenas de grandes superficies. TENEMOS MAS OPCIONES DE SIMILARES CARACTERISTICAS.",
    "barrio": "Recodo del Country",
@@ -4512,14 +4562,14 @@
    "piscina": null,
    "precio_m2": 6250000,
    "ids": [
-    "MC-2123-M3086786",
+    "MC-2123-M3073613",
     "MC-2123-M3086785",
-    "MC-2123-M3073613"
+    "MC-2123-M3086786"
    ],
    "avisos": [
     {
      "fuente": "Metrocuadrado",
-     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-contador-3-habitaciones-3-banos-2-garajes/2123-M3086786",
+     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-bella-suiza-3-habitaciones-3-banos-2-garajes/2123-M3073613",
      "anunciante": "ENCUENTRA TU INMUEBLE",
      "whatsapp": "3106742123",
      "telefono": "3106742123",
@@ -4535,7 +4585,7 @@
     },
     {
      "fuente": "Metrocuadrado",
-     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-bella-suiza-3-habitaciones-3-banos-2-garajes/2123-M3073613",
+     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-contador-3-habitaciones-3-banos-2-garajes/2123-M3086786",
      "anunciante": "ENCUENTRA TU INMUEBLE",
      "whatsapp": "3106742123",
      "telefono": "3106742123",
@@ -6518,8 +6568,8 @@
    "precio_m2": 6764286,
    "ids": [
     "FR-194418200",
-    "MC-356-M7246432",
-    "MC-356-M4593118"
+    "MC-356-M4593118",
+    "MC-356-M7246432"
    ],
    "avisos": [
     {
@@ -6532,7 +6582,7 @@
     },
     {
      "fuente": "Metrocuadrado",
-     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-san-luis-3-habitaciones-3-banos-2-garajes/356-M7246432",
+     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-san-luis-3-habitaciones-3-banos-2-garajes/356-M4593118",
      "anunciante": "DENK INMUEBLES",
      "whatsapp": "3105598327",
      "telefono": "3105598327",
@@ -6540,7 +6590,7 @@
     },
     {
      "fuente": "Metrocuadrado",
-     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-san-luis-3-habitaciones-3-banos-2-garajes/356-M4593118",
+     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-san-luis-3-habitaciones-3-banos-2-garajes/356-M7246432",
      "anunciante": "DENK INMUEBLES",
      "whatsapp": "3105598327",
      "telefono": "3105598327",
@@ -7496,8 +7546,8 @@
    "direccion": "Calle 127C No 4-77",
    "anunciante": "Rentkasa SAS",
    "tipo_anunciante": "inmobiliaria",
-   "telefono": "3134830354",
-   "whatsapp": "3134830354",
+   "telefono": "3127844551",
+   "whatsapp": "3127844551",
    "img": "https://cdn2.infocasas.com.uy/repo/img/6aee401d5d3b3_infocdn__gr204685120260806111116jpeg.jpeg",
    "publicado": "2026-11-06",
    "descripcion": "Espectacular apartamento exterior en venta en Bella Suiza. Con un área de 140 m² construidos más 8 m² de balcón privado en un cuarto piso, este inmueble destaca por sus acabados de alto nivel, pisos laminados y una imponente vista panorámica al occidente. Ofrece una amplia zona social con sala comedor integrada al balcón, baño social y cocina abierta integral tipo americano. Dispone de zona de lavandería independiente y 1 depósito. En el área privada cuenta con 3 amplias habitaciones, cada una con vestier y baño privado. Incluye 4 parqueaderos (2 en línea). El edificio de estrato 4 construido ",
@@ -7509,9 +7559,9 @@
    "precio_m2": 7000000,
    "ids": [
     "FR-194516163",
+    "MC-4274-M6365110",
     "MC-3390-M6967139",
     "MC-438-M7248250",
-    "MC-4274-M6365110",
     "MC-18057-M6988771",
     "MC-920-M6928511"
    ],
@@ -7522,6 +7572,14 @@
      "anunciante": "Rentkasa SAS",
      "whatsapp": null,
      "telefono": null,
+     "precio": 980000000.0
+    },
+    {
+     "fuente": "Metrocuadrado",
+     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-san-gabriel-norte-3-habitaciones-4-banos-4-garajes/4274-M6365110",
+     "anunciante": "CARDOZO BAYÓN S.A.S",
+     "whatsapp": "3127844551",
+     "telefono": "3127844551",
      "precio": 980000000.0
     },
     {
@@ -7538,14 +7596,6 @@
      "anunciante": "SOCIEDAD INMOBILIARIA  DAVILA PEÑA SAS",
      "whatsapp": "3133522660",
      "telefono": "3133522660",
-     "precio": 980000000.0
-    },
-    {
-     "fuente": "Metrocuadrado",
-     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-san-gabriel-norte-3-habitaciones-4-banos-4-garajes/4274-M6365110",
-     "anunciante": "CARDOZO BAYÓN S.A.S",
-     "whatsapp": "3127844551",
-     "telefono": "3127844551",
      "precio": 980000000.0
     },
     {
