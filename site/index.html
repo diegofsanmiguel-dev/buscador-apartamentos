@@ -109,7 +109,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--mut)}
 <p id="upd"></p>
 <p>Fuentes: Fincaraíz, Metrocuadrado, Ciencuadras y Engel &amp; Völkers. Se actualiza sola cada 2 días. Los avisos repetidos entre portales se agrupan en una sola tarjeta. Ascensor, conjunto, club house y piscina salen de las características y la descripción de cada aviso: "sin dato" quiere decir que el aviso no lo menciona. Metrocuadrado no muestra la fecha de publicación, así que esos avisos quedan al final al ordenar por fecha. Los estados y comentarios se guardan en Supabase y los ven solo las personas autorizadas.</p>
 </div></footer>
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 {
@@ -184,7 +184,8 @@ function render(){
   $('#tabs').innerHTML=TABS.map(([k,l])=>{const c=k==='todos'?'':k==='nuevos'?D.filter(isNew).length:k==='sin'?D.filter(p=>!est(p)&&p.vigente!==false).length:cnt(k);return `<button data-t="${k}" aria-pressed="${tab===k}">${l}${c!==''?' ('+c+')':''}</button>`}).join('');
 }
 async function save(k,patch){
-  if(!user){$('#login').hidden=false;$('#email').focus();$('#lmsg').textContent='Primero entra con tu correo.';return}
+  if(!sb){$('#msg').textContent='El guardado todavía no está configurado.';window.scrollTo({top:0,behavior:'smooth'});return}
+  if(!user){$('#login').hidden=false;window.scrollTo({top:0,behavior:'smooth'});$('#lmsg').textContent='Primero entra con tu correo: te llega un enlace para entrar.';setTimeout(()=>$('#email').focus(),400);return}
   const prev=S[k];S[k]=Object.assign({},S[k]||{},patch);render();
   const {error}=await sb.from('estado').upsert({key:k,estado:S[k].estado||'',comentarios:S[k].comentarios||[],actualizado_por:user.email,updated_at:new Date().toISOString()});
   if(error){S[k]=prev;render();$('#msg').textContent='No se pudo guardar: '+error.message}
