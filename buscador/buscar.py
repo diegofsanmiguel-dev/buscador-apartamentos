@@ -279,6 +279,8 @@ def foto_hash(url):
 
 
 def mismo_inmueble(y, x):
+    if not y.get("precio_m2") or not x.get("precio_m2"):
+        return False, None
     if y["barrio"] != x["barrio"]:
         return False, None
     if abs(y["area"] - x["area"]) > 1.0 or abs(y["precio"] - x["precio"]) > 0.02 * y["precio"]:
@@ -348,7 +350,7 @@ def main():
             extra += [i[3:] for i in q.get("ids", []) if i.startswith("MC-")]
     extra = list(dict.fromkeys(extra))
     fuentes = {}
-    for name, fn in [("Fincaraíz", fincaraiz), ("Metrocuadrado", lambda: metrocuadrado(extra)), ("Ciencuadras", ciencuadras), ("Engel & Völkers", engel)]:
+    for name, fn in [("Fincaraíz", fincaraiz), ("Metrocuadrado", lambda: metrocuadrado(extra)), ("Ciencuadras", ciencuadras), ("Engel & Völkers", engel), ("Instagram", lambda: instagram(outdir))]:
         try:
             fuentes[name] = fn()
         except Exception as e:  # una fuente caída no detiene las demás
@@ -362,7 +364,15 @@ def main():
         x["area"] = area_num(x.get("area"))
         if x.get("anunciante"):
             x["anunciante"] = x["anunciante"].replace("\\u0026", "&").strip()
-        if not x["precio"] or not x["area"] or x["precio"] < 200_000_000 or x["precio"] > PRECIO_MAX or x["area"] <= AREA_MIN:
+        if x["fuente"] == "Instagram":
+            # En Instagram muchas veces no ponen precio o área: se aceptan si lo que sí dicen cumple
+            x["incompleto"] = not (x["precio"] and x["area"] and x.get("hab"))
+            if (x["precio"] and not 200_000_000 <= x["precio"] <= PRECIO_MAX) or (x["area"] and x["area"] <= AREA_MIN) or (_int(x.get("hab")) is not None and _int(x.get("hab")) < MIN_HAB):
+                continue
+            x["precio"] = x["precio"] or 0
+            x["area"] = x["area"] or 0
+            x["hab"] = x.get("hab") or 3
+        elif not x["precio"] or not x["area"] or x["precio"] < 200_000_000 or x["precio"] > PRECIO_MAX:
             continue
         try:
             if int(float(x.get("hab"))) < MIN_HAB:
@@ -381,7 +391,7 @@ def main():
             x["antiguedad"] = None  # Fincaraíz usa códigos internos
         if num(x.get("admin")) is not None and num(x.get("admin")) < 50_000:
             x["admin"] = None
-        x["precio_m2"] = round(x["precio"] / x["area"])
+        x["precio_m2"] = round(x["precio"] / x["area"]) if x["precio"] and x["area"] else 0
         sel.append(x)
 
     # Duplicados: el mismo apartamento publicado en varios portales o por varias inmobiliarias.
@@ -438,7 +448,7 @@ def main():
             p = dict(p, vigente=all(i.startswith("EV-") for i in p["ids"]) and p.get("vigente", True))
             if p["key"] not in {q["key"] for q in inm}:
                 inm.append(p)
-    inm.sort(key=lambda x: (not x.get("vigente", True), x["precio_m2"]))
+    inm.sort(key=lambda x: (not x.get("vigente", True), x["precio_m2"] or 10**9))
     nuevos = [p for p in inm if p.pop("_nuevo", False) and p.get("vigente")]
     json.dump(dict(actualizado=datetime.datetime.now().isoformat(timespec="minutes"), criterios=dict(precio_max=PRECIO_MAX, area_min=AREA_MIN),
                    inmuebles=inm), open(prev_path, "w"), ensure_ascii=False, indent=1)
@@ -453,7 +463,7 @@ def millones(v):
 def bloque_wa(p, i=None):
     ent = lambda v: str(int(float(v))) if v not in (None, "") else "?"
     l = [f"{'*'+str(i)+'.* ' if i else ''}🏢 *{p['barrio']}* · {millones(p['precio'])}",
-         f"📐 {p['area']:g} m² · " + f"{p['precio_m2']/1e6:.2f}".replace(".", ",") + " M/m²",
+         (f"📐 {p['area']:g} m² · " + f"{p['precio_m2']/1e6:.2f}".replace(".", ",") + " M/m²") if p["precio_m2"] else "📐 Área o precio sin dato (aviso de Instagram)",
          f"🛏 {ent(p.get('hab'))} hab · 🚿 {ent(p.get('banos'))} baños · 🚗 {ent(p.get('park'))} parq."]
     extra = []
     if p.get("admin"):
@@ -482,14 +492,19 @@ def bloque_wa(p, i=None):
     return "\n".join(l)
 
 
+def instagram(outdir):
+    path = os.path.join(outdir, "instagram.json")
+    return json.load(open(path)) if os.path.exists(path) else []
+
+
 def escribir_salidas(outdir, inm, nuevos):
     vig = [p for p in inm if p.get("vigente")]
     campos = ["key", "ids", "barrio", "barrio_portal", "precio", "area", "precio_m2", "hab", "banos", "park", "admin", "antiguedad",
-              "estrato", "piso", "certeza_duplicado", "rango_antiguedad", "publicado", "ascensor", "club_house", "conjunto", "piscina", "direccion", "anunciante", "avisos", "primera_vez", "bajo_precio_desde", "vigente", "descripcion", "fuente", "titulo"]
+              "estrato", "piso", "incompleto", "certeza_duplicado", "rango_antiguedad", "publicado", "ascensor", "club_house", "conjunto", "piscina", "direccion", "anunciante", "avisos", "primera_vez", "bajo_precio_desde", "vigente", "descripcion", "fuente", "titulo"]
     data = [{k: p.get(k) for k in campos} for p in inm]
     json.dump(dict(actualizado=datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), total=len(vig), nuevos=len(nuevos), inmuebles=data),
               open(os.path.join(outdir, "data.json"), "w"), ensure_ascii=False)
-    top = [p for p in vig if not p["barrio"].startswith("Vecino") and p.get("ascensor")][:15]
+    top = [p for p in vig if not p["barrio"].startswith("Vecino") and p.get("ascensor") and p["precio_m2"]][:15]
     txt = [f"🏠 *Apartamentos en venta norte de Bogotá* ({HOY})", f"Barrios objetivo · 3+ alcobas · >110 m² · con ascensor · hasta $1.050 M", "",
            "*Las 15 de mejor precio por m²:*", ""]
     for i, p in enumerate(top, 1):

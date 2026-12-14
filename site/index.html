@@ -171,7 +171,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 let ultima='',primera='';
 const isNew=p=>p.primera_vez===ultima&&ultima!==primera&&p.vigente!==false;
 function wa(p){
-  const L=[`🏢 *${p.barrio}* · ${M(p.precio)}`,`📐 ${p.area} m² · ${(p.precio_m2/1e6).toFixed(2).replace('.',',')} M/m²`,`🛏 ${n(p.hab)} hab · 🚿 ${n(p.banos)} baños · 🚗 ${n(p.park)} parq.`];
+  const L=[`🏢 *${p.barrio}* · ${M(p.precio)}`,(p.precio_m2?`📐 ${p.area} m² · ${(p.precio_m2/1e6).toFixed(2).replace('.',',')} M/m²`:'📐 Área o precio sin dato'),`🛏 ${n(p.hab)} hab · 🚿 ${n(p.banos)} baños · 🚗 ${n(p.park)} parq.`];
   const x=[];if(p.admin)x.push('Admin '+P(p.admin));if(p.antiguedad)x.push(p.antiguedad);if(p.estrato)x.push('Estrato '+p.estrato);
   if(p.piso)x.push('Piso '+p.piso);x.push(p.ascensor?'Ascensor ✅':'Ascensor sin confirmar');for(const [k,l] of AM.slice(1))if(p[k])x.push(l+' ✅');
   if(x.length)L.push('ℹ️ '+x.join(' · '));
@@ -187,6 +187,7 @@ function card(p){
   if(p.avisos.length>1)tags.push(p.certeza_duplicado==='segura'?`<span class="t dup">Mismo inmueble en ${p.avisos.length} avisos</span>`:`<span class="t dup">Posiblemente el mismo en ${p.avisos.length} avisos, verifica</span>`);
   if(p.bajo_precio_desde)tags.push(`<span class="t down">Bajó de ${M(p.bajo_precio_desde)}</span>`);
   if(p.vigente===false)tags.push('<span class="t">Ya no aparece</span>');
+  if(p.incompleto)tags.push('<span class="t dup">Datos incompletos, revisa el aviso</span>');
   if(p.manual)tags.push('<span class="t new">Agregado a mano</span>');
   tags.push(`<span class="t">Visto desde ${esc(p.primera_vez)}</span>`);
   const facts=[`${n(p.hab)} hab · ${n(p.banos)} baños · ${n(p.park)} parq.`];
@@ -197,7 +198,7 @@ function card(p){
   const cms=(s.comentarios||[]).map(c=>`<p><b>${esc(c.autor)}:</b> ${esc(c.texto)} <i>${esc(c.fecha)}</i></p>`).join('');
   return `<article class="c ${esc(st)}" data-k="${esc(p.key)}">
   <div class="top"><h3>${esc(p.barrio)}</h3><span class="pm"><b>${M(p.precio)}</b></span></div>
-  <div class="pm">${esc(p.area)} m² · <b>${(p.precio_m2/1e6).toFixed(2).replace('.',',')}</b> M/m²</div>
+  <div class="pm">${p.precio_m2?`${esc(p.area)} m² · <b>${(p.precio_m2/1e6).toFixed(2).replace('.',',')}</b> M/m²`:'Área o precio sin dato'}</div>
   <div class="tags">${tags.join('')}</div>
   <div class="facts">${facts.join('')}${f2.length?'<br>'+f2.join(' · '):''}${p.barrio_portal&&p.barrio_portal.toLowerCase()!==p.barrio.toLowerCase()?'<br>Sector: '+esc(p.barrio_portal):''}</div>
   <div class="links">${p.avisos.map(a=>`<a href="${esc(safe(a.url))}" target="_blank" rel="noopener">${esc(a.fuente)} · ${esc(a.anunciante||'ver aviso')}${a.whatsapp||a.telefono?' · '+esc(a.whatsapp||a.telefono):''}${p.avisos.length>1?' · '+M(a.precio)+(a.motivo?' ('+esc(a.motivo)+')':''):''}</a>`).join('')}</div>
@@ -217,7 +218,7 @@ function render(){
   else if(tab==='sin')L=L.filter(p=>!est(p)&&p.vigente!==false);
   else if(tab!=='todos')L=L.filter(p=>est(p)===tab);
   else L=L.filter(p=>p.vigente!==false&&est(p)!=='descartado');
-  const sorts={pub:(a,b)=>(b.publicado||'').localeCompare(a.publicado||'')||a.precio_m2-b.precio_m2,pm:(a,b)=>a.precio_m2-b.precio_m2,new:(a,b)=>b.primera_vez.localeCompare(a.primera_vez)||a.precio_m2-b.precio_m2,p:(a,b)=>a.precio-b.precio,a:(a,b)=>b.area-a.area};
+  const sorts={pub:(a,b)=>(b.publicado||'').localeCompare(a.publicado||'')||a.precio_m2-b.precio_m2,pm:(a,b)=>(a.precio_m2||1e12)-(b.precio_m2||1e12),new:(a,b)=>b.primera_vez.localeCompare(a.primera_vez)||a.precio_m2-b.precio_m2,p:(a,b)=>a.precio-b.precio,a:(a,b)=>b.area-a.area};
   L.sort(sorts[o]);
   $('#grid').innerHTML=L.map(card).join('');
   $('#msg').textContent=L.length?`${L.length} apartamentos`:'No hay apartamentos en esta vista.';
@@ -269,7 +270,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
   const vig=D.filter(p=>p.vigente!==false&&!p.barrio.startsWith('Vecino')&&p.ascensor);
   const bs=[...new Set(D.map(p=>p.barrio))].sort((a,b)=>a.startsWith('Vecino')-b.startsWith('Vecino')||a.localeCompare(b));
   $('#fb').innerHTML+=bs.map(b=>`<option>${esc(b)}</option>`).join('');
-  const pm=vig.map(p=>p.precio_m2).sort((a,b)=>a-b);const med=pm.length?pm[Math.floor(pm.length/2)]:0;
+  const pm=vig.map(p=>p.precio_m2).filter(Boolean).sort((a,b)=>a-b);const med=pm.length?pm[Math.floor(pm.length/2)]:0;
   $('#kpis').innerHTML=`<div><b>${vig.length}</b><span>apartamentos en los 5 barrios</span></div><div class="n"><b>${D.filter(isNew).length}</b><span>nuevos en la última búsqueda (${esc(ultima)})</span></div><div><b>${(med/1e6).toFixed(2).replace('.',',')} M</b><span>precio por m² típico (mediana)</span></div>`;
   $('#upd').textContent='Última búsqueda: '+j.actualizado;
   render();

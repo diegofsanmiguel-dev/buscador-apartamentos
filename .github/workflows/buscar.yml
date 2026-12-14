@@ -2,7 +2,7 @@ name: Buscar apartamentos
 
 on:
   schedule:
-    - cron: "41 12 */2 * *"   # cada 2 días, 7:41 AM hora Bogotá
+    - cron: "41 12 * * *"     # todos los días, 7:41 AM hora Bogotá (Instagram solo guarda 24 h de publicaciones recientes)
   workflow_dispatch: {}        # botón "Run workflow" para correrla a mano
   push:
     branches: [main]
@@ -35,7 +35,11 @@ jobs:
         if: github.event_name != 'push'
         run: |
           pip install --quiet pillow
+          python3 buscador/instagram.py data || echo "Instagram falló, sigo con los portales"
           python3 buscador/buscar.py data
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
 
       - name: Guardar el histórico en el repositorio
         if: github.event_name != 'push'
