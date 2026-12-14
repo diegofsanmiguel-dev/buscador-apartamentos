@@ -183,12 +183,14 @@ function render(){
   const cnt=k=>D.filter(p=>est(p)===k).length;
   $('#tabs').innerHTML=TABS.map(([k,l])=>{const c=k==='todos'?'':k==='nuevos'?D.filter(isNew).length:k==='sin'?D.filter(p=>!est(p)&&p.vigente!==false).length:cnt(k);return `<button data-t="${k}" aria-pressed="${tab===k}">${l}${c!==''?' ('+c+')':''}</button>`}).join('');
 }
+function aviso(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:92vw;background:#10223a;color:#fff;padding:12px 16px;border-radius:12px;z-index:9;font-size:15px';document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,6000)}
 async function save(k,patch){
   if(!sb){$('#msg').textContent='El guardado todavía no está configurado.';window.scrollTo({top:0,behavior:'smooth'});return}
   if(!user){$('#login').hidden=false;window.scrollTo({top:0,behavior:'smooth'});$('#lmsg').textContent='Primero entra con tu correo: te llega un enlace para entrar.';setTimeout(()=>$('#email').focus(),400);return}
   const prev=S[k];S[k]=Object.assign({},S[k]||{},patch);render();
   const {error}=await sb.from('estado').upsert({key:k,estado:S[k].estado||'',comentarios:S[k].comentarios||[],actualizado_por:user.email,updated_at:new Date().toISOString()});
-  if(error){S[k]=prev;render();$('#msg').textContent='No se pudo guardar: '+error.message}
+  if(error){S[k]=prev;render();aviso('No se pudo guardar: '+error.message+(error.code==='42501'?' (tu correo no está en la lista de miembros de Supabase o faltan permisos)':''))}
+  else if(patch.estado==='descartado')aviso('Descartado. Lo encuentras en la pestaña "Descartado".')
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;try{localStorage.setItem('tab',tab)}catch(_){ }render();return}
@@ -228,7 +230,7 @@ async function cargarEstados(){
     $('#login').hidden=!!user;
     $('#who').innerHTML=user?`${esc(nombre())} · <button type="button" id="salir">Salir</button>`:'';
     if(user){const m=await sb.from('miembros').select('nombre').eq('email',user.email.toLowerCase()).maybeSingle();
-      if(!m.data){$('#who').textContent='Tu correo no está autorizado para comentar.';return}
+      if(!m.data){$('#who').textContent='Tu correo ('+user.email+') no está autorizado.';aviso(m.error?'Error de permisos en Supabase: '+m.error.message:'Tu correo '+user.email+' no está en la tabla miembros de Supabase.');return}
       miNombre=m.data.nombre;$('#who').innerHTML=`${esc(miNombre)} · <button type="button" id="salir">Salir</button>`;
       await cargarEstados();
       sb.channel('estado').on('postgres_changes',{event:'*',schema:'public',table:'estado'},p=>{const r=p.new;if(r&&r.key){S[r.key]={estado:r.estado,comentarios:r.comentarios||[]};render()}}).subscribe();
