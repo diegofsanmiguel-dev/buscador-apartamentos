@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T17:49",
+ "actualizado": "2026-12-14T17:51",
  "criterios": {
   "precio_max": 1050000000,
   "area_min": 110
@@ -1993,8 +1993,8 @@
    "direccion": "CL 135A 10B 45",
    "anunciante": "Stay Home Inmobiliaria",
    "tipo_anunciante": "inmobiliaria",
-   "telefono": "3164670437",
-   "whatsapp": "3164670437",
+   "telefono": "3180171215",
+   "whatsapp": "3180171215",
    "img": "https://cdn2.infocasas.com.uy/repo/img/6b099e5bd9df1_infocdn__gr191783920260508121602png.png",
    "publicado": "2026-06-02",
    "descripcion": "Amplio y elegante apartamento en venta en Lisboa, Usaquén, ubicado en un exclusivo sector residencial de alta valorización, reconocido por su tranquilidad, seguridad y excelente ubicación. Con 145 m² de área privada, este inmueble ofrece espacios cómodos y funcionales para toda la familia. Se encuentra en un segundo piso y cuenta con 5 alcobas con clóset, 4 baños, amplia sala-comedor con excelente iluminación natural y cocina integral equipada con horno. Además, dispone de calentador, citófono y zona de lavandería independiente, brindando mayor comodidad y practicidad. Incluye 2 garajes cubier",
@@ -2006,10 +2006,10 @@
    "precio_m2": 5655172,
    "ids": [
     "FR-193829874",
-    "MC-19578-M7150551",
-    "MC-874-M7136999",
     "MC-20706-M6653587",
-    "MC-11104-M6591185"
+    "MC-11104-M6591185",
+    "MC-874-M7136999",
+    "MC-19578-M7150551"
    ],
    "avisos": [
     {
@@ -2018,22 +2018,6 @@
      "anunciante": "Stay Home Inmobiliaria",
      "whatsapp": null,
      "telefono": null,
-     "precio": 820000000.0
-    },
-    {
-     "fuente": "Metrocuadrado",
-     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-lisboa-5-habitaciones-4-banos-2-garajes/19578-M7150551",
-     "anunciante": "WILLIAM ROMERO",
-     "whatsapp": "3164670437",
-     "telefono": "3164670437",
-     "precio": 820000000.0
-    },
-    {
-     "fuente": "Metrocuadrado",
-     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-lisboa-5-habitaciones-4-banos-2-garajes/874-M7136999",
-     "anunciante": "A5 Asesorias e Inversiones Inmobiliarias",
-     "whatsapp": "3204101615",
-     "telefono": "3204101615",
      "precio": 820000000.0
     },
     {
@@ -2050,6 +2034,22 @@
      "anunciante": "MARTIN SIABATTO HOME INMOBILIARIA SAS",
      "whatsapp": "3042006662",
      "telefono": "3042006662",
+     "precio": 820000000.0
+    },
+    {
+     "fuente": "Metrocuadrado",
+     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-lisboa-5-habitaciones-4-banos-2-garajes/874-M7136999",
+     "anunciante": "A5 Asesorias e Inversiones Inmobiliarias",
+     "whatsapp": "3204101615",
+     "telefono": "3204101615",
+     "precio": 820000000.0
+    },
+    {
+     "fuente": "Metrocuadrado",
+     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-lisboa-5-habitaciones-4-banos-2-garajes/19578-M7150551",
+     "anunciante": "WILLIAM ROMERO",
+     "whatsapp": "3164670437",
+     "telefono": "3164670437",
      "precio": 820000000.0
     }
    ],
@@ -6518,8 +6518,8 @@
    "precio_m2": 6764286,
    "ids": [
     "FR-194418200",
-    "MC-356-M4593118",
-    "MC-356-M7246432"
+    "MC-356-M7246432",
+    "MC-356-M4593118"
    ],
    "avisos": [
     {
@@ -6532,7 +6532,7 @@
     },
     {
      "fuente": "Metrocuadrado",
-     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-san-luis-3-habitaciones-3-banos-2-garajes/356-M4593118",
+     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-san-luis-3-habitaciones-3-banos-2-garajes/356-M7246432",
      "anunciante": "DENK INMUEBLES",
      "whatsapp": "3105598327",
      "telefono": "3105598327",
@@ -6540,7 +6540,7 @@
     },
     {
      "fuente": "Metrocuadrado",
-     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-san-luis-3-habitaciones-3-banos-2-garajes/356-M7246432",
+     "url": "https://www.metrocuadrado.com/inmueble/venta-apartamento-bogota-san-luis-3-habitaciones-3-banos-2-garajes/356-M4593118",
      "anunciante": "DENK INMUEBLES",
      "whatsapp": "3105598327",
      "telefono": "3105598327",
