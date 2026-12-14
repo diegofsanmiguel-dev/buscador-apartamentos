@@ -1,0 +1,66 @@
+name: Buscar apartamentos
+
+on:
+  schedule:
+    - cron: "41 12 */2 * *"   # cada 2 días, 7:41 AM hora Bogotá
+  workflow_dispatch: {}        # botón "Run workflow" para correrla a mano
+  push:
+    branches: [main]
+    paths: ["site/**"]         # republica la página si cambias su diseño
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: buscar
+  cancel-in-progress: false
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Buscar en los portales
+        if: github.event_name != 'push'
+        run: python3 buscador/buscar.py data
+
+      - name: Guardar el histórico en el repositorio
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "buscador-apartamentos"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Búsqueda $(date +%F)"
+          git push
+
+      - name: "Avisar de apartamentos nuevos (crea un issue con notificación de GitHub)"
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f="data/nuevos_$(date +%F).txt"
+          if [ -f "$f" ]; then
+            n=$(head -1 "$f" | grep -o '[0-9]\+' | head -1)
+            gh issue create --title "🆕 $n apartamentos nuevos ($(date +%F))" --body-file "$f"
+          fi
+
+      - name: Preparar la página
+        run: cp data/data.json site/data.json
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

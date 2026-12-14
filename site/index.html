@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apartamentos norte de Bogotá</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Apartamentos">
+<meta name="theme-color" content="#4fb3e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--mut:light-dark(#53657c,#9db0c4);--sky:#4fb3e8;--band:light-dark(#4fb3e8,#123a5c);--card:light-dark(#fff,#112236);--line:light-dark(#d9e4ee,#24405c);--acc:#ff7a1a;--ok:#1f9d55;--bad:#b4425a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+header{background:var(--band);color:#0b1726;padding:28px 16px 20px}
+:root[data-theme=dark] header{color:#e8f0f8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{color:#e8f0f8}}
+.w{max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(30px,5vw,48px);font-weight:700}
+header p{margin:8px 0 0;font-size:16px}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:20px}
+.kpis div b{display:block;font:600 30px/1 Outfit,sans-serif}
+.kpis div span{font-size:14px}
+.kpis .n b{color:var(--acc)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input,button,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px}
+button{cursor:pointer;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.c.descartado{opacity:.55}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.c h3{font-size:22px;font-weight:600}
+.pm{font:600 15px Outfit,sans-serif;color:var(--mut)}
+.pm b{color:var(--ink);font-size:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.t{font-size:13px;padding:2px 8px;border-radius:99px;background:light-dark(#eef5fb,#1a3350)}
+.t.new{background:var(--acc);color:#fff;font-weight:600}
+.t.dup{background:light-dark(#fff1e6,#3a2a1a)}
+.t.down{background:light-dark(#e3f6ea,#173a26)}
+.facts{font-size:15px;color:var(--mut)}
+.links{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.links a{overflow-wrap:anywhere}
+.st{display:flex;gap:6px;flex-wrap:wrap}
+.st button{min-height:40px;padding:6px 10px;font-size:14px}
+.st button[aria-pressed=true][data-s=contactar]{background:var(--sky);color:#0b1726;border-color:var(--sky)}
+.st button[aria-pressed=true][data-s=visitar]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.st button[aria-pressed=true][data-s=descartado]{background:var(--bad);color:#fff;border-color:var(--bad)}
+.st button[aria-pressed=true][data-s=contactado]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.cm{font-size:14px;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.cm p{margin:0}.cm i{color:var(--mut);font-style:normal}
+.add{display:flex;gap:6px}.add input{flex:1}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.row button,.row a{font-size:14px;min-height:40px}
+.row a{display:inline-flex;align-items:center;padding:6px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600}
+.msg{color:var(--mut);padding:24px 0}
+.who{margin-left:auto;font-size:14px;color:var(--mut)}
+footer{padding:24px 16px;color:var(--mut);font-size:14px}
+details summary{cursor:pointer;font-size:14px;color:var(--mut)}
+@media(max-width:600px){.who{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1 id="ttl">Apartamentos en venta, norte de Bogotá</h1>
+<p>Bella Suiza, Recodo del Country, La Carolina, La Calleja y Lisboa · 3 o más alcobas · más de 110 m² · hasta $1.050 millones</p>
+<div class="kpis" id="kpis"></div>
+</div></header>
+<div class="bar"><div class="w">
+<div class="tabs" id="tabs"></div>
+<select id="fb" aria-label="Barrio"><option value="">Todos los barrios</option></select>
+<select id="ord" aria-label="Ordenar">
+<option value="pm">Mejor precio por m²</option>
+<option value="pub">Fecha de publicación</option>
+<option value="new">Encontrados más recientemente</option>
+<option value="p">Menor precio</option>
+<option value="a">Mayor área</option>
+</select>
+<label><input type="checkbox" id="vec"> Barrios vecinos</label>
+<select id="f_ascensor" aria-label="Ascensor"><option value="">Ascensor: todos</option><option value="si" selected>Con ascensor</option><option value="no">Ascensor sin confirmar</option></select>
+<select id="f_conjunto" aria-label="Conjunto cerrado"><option value="">Conjunto: todos</option><option value="si">En conjunto cerrado</option><option value="no">Sin conjunto / sin dato</option></select>
+<select id="f_club_house" aria-label="Club house"><option value="">Club house: todos</option><option value="si">Con club house</option><option value="no">Sin club house / sin dato</option></select>
+<select id="f_piscina" aria-label="Piscina"><option value="">Piscina: todos</option><option value="si">Con piscina</option><option value="no">Sin piscina / sin dato</option></select>
+<select id="f_ant" aria-label="Antigüedad"><option value="">Antigüedad: todas</option><option>Menos de 10 años</option><option>10 a 20 años</option><option>Más de 15-20 años</option><option>Más de 30 años</option><option>Remodelado</option><option>Sin dato</option></select>
+<button id="reset" type="button">Quitar filtros</button>
+<span class="who" id="who"></span>
+</div></div>
+<main><div class="w">
+<form id="login" hidden style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+<span>Para marcar estados y comentar, entra con tu correo:</span>
+<input type="email" id="email" placeholder="tu@correo.com" required autocomplete="email">
+<button>Enviarme el enlace</button><span id="lmsg"></span>
+</form>
+<p class="msg" id="msg">Cargando apartamentos…</p>
+<div class="grid" id="grid"></div>
+</div></main>
+<footer><div class="w">
+<p id="upd"></p>
+<p>Fuentes: Fincaraíz, Metrocuadrado, Ciencuadras y Engel &amp; Völkers. Se actualiza sola cada 2 días. Los avisos repetidos entre portales se agrupan en una sola tarjeta. Ascensor, conjunto, club house y piscina salen de las características y la descripción de cada aviso: "sin dato" quiere decir que el aviso no lo menciona. Metrocuadrado no muestra la fecha de publicación, así que esos avisos quedan al final al ordenar por fecha. Los estados y comentarios se guardan en Supabase y los ven solo las personas autorizadas.</p>
+</div></footer>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=v=>v?'$'+Math.round(v/1e6).toLocaleString('es-CO')+' M':'s/d';
+const P=v=>'$'+Number(v).toLocaleString('es-CO');
+const n=v=>v==null||v===''?'?':Math.round(+v);
+const safe=u=>/^https:\/\//.test(u||'')?u:'#';
+const AM=[['ascensor','Ascensor'],['conjunto','Conjunto cerrado'],['club_house','Club house'],['piscina','Piscina']];
+const ESTADOS=[['contactar','Por contactar'],['contactado','Contactado'],['visitar','Visitar'],['descartado','Descartado']];
+const TABS=[['todos','Todos'],['nuevos','Nuevos'],['sin','Sin revisar'],...ESTADOS];
+let D=[],S={},tab='todos';
+try{tab=localStorage.getItem('tab')||'todos'}catch(e){}
+let sb=null,user=null;
+let miNombre='';
+const nombre=()=>miNombre||(user?user.email.split('@')[0]:'');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let ultima='',primera='';
+const isNew=p=>p.primera_vez===ultima&&ultima!==primera&&p.vigente!==false;
+function wa(p){
+  const L=[`🏢 *${p.barrio}* · ${M(p.precio)}`,`📐 ${p.area} m² · ${(p.precio_m2/1e6).toFixed(2).replace('.',',')} M/m²`,`🛏 ${n(p.hab)} hab · 🚿 ${n(p.banos)} baños · 🚗 ${n(p.park)} parq.`];
+  const x=[];if(p.admin)x.push('Admin '+P(p.admin));if(p.antiguedad)x.push(p.antiguedad);if(p.estrato)x.push('Estrato '+p.estrato);
+  if(p.piso)x.push('Piso '+p.piso);x.push(p.ascensor?'Ascensor ✅':'Ascensor sin confirmar');for(const [k,l] of AM.slice(1))if(p[k])x.push(l+' ✅');
+  if(x.length)L.push('ℹ️ '+x.join(' · '));
+  for(const a of p.avisos.slice(0,3)){L.push(`🔗 ${a.fuente}: ${a.url}`);const t=a.whatsapp||a.telefono;if(a.anunciante||t)L.push(`   📞 ${a.anunciante||''}${t?' · '+t:''}`)}
+  const s=S[p.key];if(s&&s.comentarios&&s.comentarios.length)L.push('💬 '+s.comentarios.map(c=>c.autor+': '+c.texto).join(' / '));
+  return L.join('\n');
+}
+function card(p){
+  const s=S[p.key]||{},st=s.estado||'';
+  const tel=(p.avisos.find(a=>a.whatsapp||a.telefono)||{});const num=(tel.whatsapp||tel.telefono||'').replace(/\D/g,'');
+  const tags=[];
+  if(isNew(p))tags.push('<span class="t new">Nuevo</span>');
+  if(p.avisos.length>1)tags.push(`<span class="t dup">Publicado ${p.avisos.length} veces</span>`);
+  if(p.bajo_precio_desde)tags.push(`<span class="t down">Bajó de ${M(p.bajo_precio_desde)}</span>`);
+  if(p.vigente===false)tags.push('<span class="t">Ya no aparece</span>');
+  tags.push(`<span class="t">Visto desde ${esc(p.primera_vez)}</span>`);
+  const facts=[`${n(p.hab)} hab · ${n(p.banos)} baños · ${n(p.park)} parq.`];
+  const f2=[];if(p.admin)f2.push('Admin '+P(p.admin));f2.push('Antigüedad: '+esc(p.antiguedad||'sin dato'));if(p.estrato)f2.push('Estrato '+esc(p.estrato));if(p.piso)f2.push('Piso '+esc(p.piso));
+  for(const [k,l] of AM)if(p[k])tags.push(`<span class="t down">${l}</span>`);
+  if(!p.ascensor)tags.push('<span class="t dup">Ascensor sin confirmar</span>');
+  if(p.publicado)tags.push(`<span class="t">Publicado ${esc(p.publicado)}</span>`);
+  const cms=(s.comentarios||[]).map(c=>`<p><b>${esc(c.autor)}:</b> ${esc(c.texto)} <i>${esc(c.fecha)}</i></p>`).join('');
+  return `<article class="c ${esc(st)}" data-k="${esc(p.key)}">
+  <div class="top"><h3>${esc(p.barrio)}</h3><span class="pm"><b>${M(p.precio)}</b></span></div>
+  <div class="pm">${esc(p.area)} m² · <b>${(p.precio_m2/1e6).toFixed(2).replace('.',',')}</b> M/m²</div>
+  <div class="tags">${tags.join('')}</div>
+  <div class="facts">${facts.join('')}${f2.length?'<br>'+f2.join(' · '):''}${p.barrio_portal&&p.barrio_portal.toLowerCase()!==p.barrio.toLowerCase()?'<br>Sector: '+esc(p.barrio_portal):''}</div>
+  <div class="links">${p.avisos.map(a=>`<a href="${esc(safe(a.url))}" target="_blank" rel="noopener">${esc(a.fuente)} · ${esc(a.anunciante||'ver aviso')}${a.whatsapp||a.telefono?' · '+esc(a.whatsapp||a.telefono):''}</a>`).join('')}</div>
+  ${p.descripcion?`<details><summary>Descripción</summary><p style="font-size:14px;margin:6px 0 0">${esc(p.descripcion)}</p></details>`:''}
+  <div class="st">${ESTADOS.map(([k,l])=>`<button data-s="${k}" aria-pressed="${st===k}">${l}</button>`).join('')}</div>
+  <div class="row"><button data-copy>Copiar para WhatsApp</button>${num?`<a href="https://wa.me/57${esc(num.slice(-10))}" target="_blank" rel="noopener">WhatsApp anunciante</a>`:''}</div>
+  <div class="cm">${cms}<form class="add"><input placeholder="Comentario" aria-label="Comentario" maxlength="400"><button>Agregar</button></form></div>
+  </article>`;
+}
+function render(){
+  const fb=$('#fb').value,vec=$('#vec').checked,o=$('#ord').value,ant=$('#f_ant').value;
+  const am=k=>{const v=$('#f_'+k).value;return p=>!v||(v==='si'?!!p[k]:!p[k])};
+  const fs=AM.map(([k])=>am(k));
+  let L=D.filter(p=>(vec||!p.barrio.startsWith('Vecino'))&&(!fb||p.barrio===fb)&&(!ant||p.rango_antiguedad===ant)&&fs.every(f=>f(p)));
+  const est=p=>(S[p.key]||{}).estado||'';
+  if(tab==='nuevos')L=L.filter(isNew);
+  else if(tab==='sin')L=L.filter(p=>!est(p)&&p.vigente!==false);
+  else if(tab!=='todos')L=L.filter(p=>est(p)===tab);
+  else L=L.filter(p=>p.vigente!==false&&est(p)!=='descartado');
+  const sorts={pub:(a,b)=>(b.publicado||'').localeCompare(a.publicado||'')||a.precio_m2-b.precio_m2,pm:(a,b)=>a.precio_m2-b.precio_m2,new:(a,b)=>b.primera_vez.localeCompare(a.primera_vez)||a.precio_m2-b.precio_m2,p:(a,b)=>a.precio-b.precio,a:(a,b)=>b.area-a.area};
+  L.sort(sorts[o]);
+  $('#grid').innerHTML=L.map(card).join('');
+  $('#msg').textContent=L.length?`${L.length} apartamentos`:'No hay apartamentos en esta vista.';
+  const cnt=k=>D.filter(p=>est(p)===k).length;
+  $('#tabs').innerHTML=TABS.map(([k,l])=>{const c=k==='todos'?'':k==='nuevos'?D.filter(isNew).length:k==='sin'?D.filter(p=>!est(p)&&p.vigente!==false).length:cnt(k);return `<button data-t="${k}" aria-pressed="${tab===k}">${l}${c!==''?' ('+c+')':''}</button>`}).join('');
+}
+async function save(k,patch){
+  if(!user){$('#login').hidden=false;$('#email').focus();$('#lmsg').textContent='Primero entra con tu correo.';return}
+  const prev=S[k];S[k]=Object.assign({},S[k]||{},patch);render();
+  const {error}=await sb.from('estado').upsert({key:k,estado:S[k].estado||'',comentarios:S[k].comentarios||[],actualizado_por:user.email,updated_at:new Date().toISOString()});
+  if(error){S[k]=prev;render();$('#msg').textContent='No se pudo guardar: '+error.message}
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;try{localStorage.setItem('tab',tab)}catch(_){ }render();return}
+  const c=e.target.closest('.c');if(!c)return;const k=c.dataset.k;const p=D.find(x=>x.key===k);
+  const s=e.target.closest('[data-s]');if(s){const cur=(S[k]||{}).estado;save(k,{estado:cur===s.dataset.s?'':s.dataset.s});return}
+  if(e.target.closest('[data-copy]')){navigator.clipboard.writeText(wa(p)).then(()=>{e.target.textContent='Copiado ✓'},()=>{e.target.textContent='No se pudo copiar'})}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const c=e.target.closest('.c');if(!c)return;const i=e.target.querySelector('input');const v=i.value.trim();if(!v)return;
+  const k=c.dataset.k;const L=((S[k]||{}).comentarios||[]).slice();L.push({autor:nombre(),texto:v,fecha:today()});save(k,{comentarios:L});
+});
+['#fb','#ord','#vec','#f_ant',...AM.map(([k])=>'#f_'+k)].forEach(s=>$(s).addEventListener('change',render));
+$('#reset').addEventListener('click',()=>{$('#fb').value='';$('#f_ant').value='';AM.forEach(([k])=>$('#f_'+k).value=k==='ascensor'?'si':'');$('#vec').checked=false;render()});
+$('#login').addEventListener('submit',async e=>{e.preventDefault();e.stopPropagation();if(!sb)return;
+  const {error}=await sb.auth.signInWithOtp({email:$('#email').value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
+  $('#lmsg').textContent=error?'Error: '+error.message:'Listo: revisa tu correo y abre el enlace en este mismo aparato.'});
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  D=j.inmuebles;ultima=D.reduce((m,p)=>p.primera_vez>m?p.primera_vez:m,'');primera=D.reduce((m,p)=>p.primera_vez<m?p.primera_vez:m,ultima);
+  const vig=D.filter(p=>p.vigente!==false&&!p.barrio.startsWith('Vecino')&&p.ascensor);
+  const bs=[...new Set(D.map(p=>p.barrio))].sort((a,b)=>a.startsWith('Vecino')-b.startsWith('Vecino')||a.localeCompare(b));
+  $('#fb').innerHTML+=bs.map(b=>`<option>${esc(b)}</option>`).join('');
+  const pm=vig.map(p=>p.precio_m2).sort((a,b)=>a-b);const med=pm.length?pm[Math.floor(pm.length/2)]:0;
+  $('#kpis').innerHTML=`<div><b>${vig.length}</b><span>apartamentos en los 5 barrios</span></div><div class="n"><b>${D.filter(isNew).length}</b><span>nuevos en la última búsqueda (${esc(ultima)})</span></div><div><b>${(med/1e6).toFixed(2).replace('.',',')} M</b><span>precio por m² típico (mediana)</span></div>`;
+  $('#upd').textContent='Última búsqueda: '+j.actualizado;
+  render();
+}).catch(()=>{$('#msg').textContent='No se pudieron cargar los apartamentos.'});
+async function cargarEstados(){
+  const {data,error}=await sb.from('estado').select('key,estado,comentarios');
+  if(error){$('#msg').textContent='No se pudieron leer los estados: '+error.message;return}
+  S={};for(const r of data)S[r.key]={estado:r.estado,comentarios:r.comentarios||[]};if(D.length)render();
+}
+(async()=>{
+  const c=window.APP_CONFIG||{};
+  if(!window.supabase||!c.supabaseUrl||!c.supabaseAnonKey){$('#who').textContent='Estados desactivados (falta configurar Supabase)';return}
+  sb=window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey);
+  const upd=async session=>{user=session&&session.user||null;
+    $('#login').hidden=!!user;
+    $('#who').innerHTML=user?`${esc(nombre())} · <button type="button" id="salir">Salir</button>`:'';
+    if(user){const m=await sb.from('miembros').select('nombre').eq('email',user.email.toLowerCase()).maybeSingle();
+      if(!m.data){$('#who').textContent='Tu correo no está autorizado para comentar.';return}
+      miNombre=m.data.nombre;$('#who').innerHTML=`${esc(miNombre)} · <button type="button" id="salir">Salir</button>`;
+      await cargarEstados();
+      sb.channel('estado').on('postgres_changes',{event:'*',schema:'public',table:'estado'},p=>{const r=p.new;if(r&&r.key){S[r.key]={estado:r.estado,comentarios:r.comentarios||[]};render()}}).subscribe();
+    }};
+  const {data:{session}}=await sb.auth.getSession();await upd(session);
+  sb.auth.onAuthStateChange((_e,s)=>upd(s));
+  document.addEventListener('click',e=>{if(e.target.id==='salir')sb.auth.signOut()});
+})();
+}
+</script>
+</body>
+</html>
