@@ -107,7 +107,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--mut)}
 </div></main>
 <footer><div class="w">
 <p id="upd"></p>
-<p>Fuentes: Fincaraíz, Metrocuadrado, Ciencuadras y Engel &amp; Völkers. Se actualiza sola cada 2 días. Los avisos repetidos entre portales se agrupan en una sola tarjeta. Ascensor, conjunto, club house y piscina salen de las características y la descripción de cada aviso: "sin dato" quiere decir que el aviso no lo menciona. Metrocuadrado no muestra la fecha de publicación, así que esos avisos quedan al final al ordenar por fecha. Los estados y comentarios se guardan en Supabase y los ven solo las personas autorizadas.</p>
+<p>Fuentes: Fincaraíz, Metrocuadrado, Ciencuadras y Engel &amp; Völkers. Se actualiza sola cada 2 días. Los avisos del mismo apartamento se agrupan en una tarjeta solo si coinciden barrio, alcobas, baños, parqueaderos, área (±1 m²) y precio (±2 %), y si sus fotos principales no son distintas. "Mismo inmueble" quiere decir que además coincide la foto o el anunciante. "Posiblemente el mismo" quiere decir que solo coinciden los datos, así que conviene abrir los enlaces y comparar. Ascensor, conjunto, club house y piscina salen de las características y la descripción de cada aviso: "sin dato" quiere decir que el aviso no lo menciona. Metrocuadrado no muestra la fecha de publicación, así que esos avisos quedan al final al ordenar por fecha. Los estados y comentarios se guardan en Supabase y los ven solo las personas autorizadas.</p>
 </div></footer>
 <script src="config.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
@@ -144,7 +144,7 @@ function card(p){
   const tel=(p.avisos.find(a=>a.whatsapp||a.telefono)||{});const num=(tel.whatsapp||tel.telefono||'').replace(/\D/g,'');
   const tags=[];
   if(isNew(p))tags.push('<span class="t new">Nuevo</span>');
-  if(p.avisos.length>1)tags.push(`<span class="t dup">Publicado ${p.avisos.length} veces</span>`);
+  if(p.avisos.length>1)tags.push(p.certeza_duplicado==='segura'?`<span class="t dup">Mismo inmueble en ${p.avisos.length} avisos</span>`:`<span class="t dup">Posiblemente el mismo en ${p.avisos.length} avisos, verifica</span>`);
   if(p.bajo_precio_desde)tags.push(`<span class="t down">Bajó de ${M(p.bajo_precio_desde)}</span>`);
   if(p.vigente===false)tags.push('<span class="t">Ya no aparece</span>');
   tags.push(`<span class="t">Visto desde ${esc(p.primera_vez)}</span>`);
@@ -159,7 +159,7 @@ function card(p){
   <div class="pm">${esc(p.area)} m² · <b>${(p.precio_m2/1e6).toFixed(2).replace('.',',')}</b> M/m²</div>
   <div class="tags">${tags.join('')}</div>
   <div class="facts">${facts.join('')}${f2.length?'<br>'+f2.join(' · '):''}${p.barrio_portal&&p.barrio_portal.toLowerCase()!==p.barrio.toLowerCase()?'<br>Sector: '+esc(p.barrio_portal):''}</div>
-  <div class="links">${p.avisos.map(a=>`<a href="${esc(safe(a.url))}" target="_blank" rel="noopener">${esc(a.fuente)} · ${esc(a.anunciante||'ver aviso')}${a.whatsapp||a.telefono?' · '+esc(a.whatsapp||a.telefono):''}</a>`).join('')}</div>
+  <div class="links">${p.avisos.map(a=>`<a href="${esc(safe(a.url))}" target="_blank" rel="noopener">${esc(a.fuente)} · ${esc(a.anunciante||'ver aviso')}${a.whatsapp||a.telefono?' · '+esc(a.whatsapp||a.telefono):''}${p.avisos.length>1?' · '+M(a.precio)+(a.motivo?' ('+esc(a.motivo)+')':''):''}</a>`).join('')}</div>
   ${p.descripcion?`<details><summary>Descripción</summary><p style="font-size:14px;margin:6px 0 0">${esc(p.descripcion)}</p></details>`:''}
   <div class="st">${ESTADOS.map(([k,l])=>`<button data-s="${k}" aria-pressed="${st===k}">${l}</button>`).join('')}</div>
   <div class="row"><button data-copy>Copiar para WhatsApp</button>${num?`<a href="https://wa.me/57${esc(num.slice(-10))}" target="_blank" rel="noopener">WhatsApp anunciante</a>`:''}</div>

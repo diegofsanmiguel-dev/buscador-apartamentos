@@ -231,6 +231,79 @@ def engel():
                 img=None, publicado=None, descripcion=""))
     return res
 
+# ---------------- Duplicados ----------------
+
+def _int(v):
+    try:
+        return int(float(v))
+    except (TypeError, ValueError):
+        return None
+
+
+def _dist_m(a, b):
+    try:
+        la1, lo1, la2, lo2 = float(a["lat"]), float(a["lon"]), float(b["lat"]), float(b["lon"])
+    except (TypeError, ValueError, KeyError):
+        return None
+    import math
+    return math.hypot((la1 - la2) * 111_000, (lo1 - lo2) * 111_000 * math.cos(math.radians(la1)))
+
+
+def _anunciante(x):
+    n = norm(x.get("anunciante"))
+    n = re.sub(r"\b(sas|s a s|ltda|inmobiliaria|inmobiliarios|bienes raices|real estate|y cia|& cia|cia|sa)\b|[^a-z0-9 ]", " ", n)
+    return " ".join(n.split())
+
+
+_HASH = {}
+
+
+def foto_hash(url):
+    """Huella de la foto principal (dHash 8x8). None si no se puede descargar o no hay Pillow."""
+    if not url or not url.startswith("https://"):
+        return None
+    if url in _HASH:
+        return _HASH[url]
+    h = None
+    try:
+        from PIL import Image
+        import io
+        r = subprocess.run(["curl", "-s", "-L", "-A", UA, "--max-time", "20", url], capture_output=True)
+        im = Image.open(io.BytesIO(r.stdout)).convert("L").resize((9, 8))
+        px = list(im.getdata())
+        h = sum(1 << i for i in range(64) if px[(i // 8) * 9 + i % 8] > px[(i // 8) * 9 + i % 8 + 1])
+    except Exception:
+        h = None
+    _HASH[url] = h
+    return h
+
+
+def mismo_inmueble(y, x):
+    if y["barrio"] != x["barrio"]:
+        return False, None
+    if abs(y["area"] - x["area"]) > 1.0 or abs(y["precio"] - x["precio"]) > 0.02 * y["precio"]:
+        return False, None
+    for k in ("hab", "banos", "park"):
+        a, b = _int(y.get(k)), _int(x.get(k))
+        if a is not None and b is not None and a != b:
+            return False, None
+    d = _dist_m(y, x)
+    if d is not None and d > 300:
+        return False, None
+    hy, hx = foto_hash(y.get("img")), foto_hash(x.get("img"))
+    if hy is not None and hx is not None:
+        dif = bin(hy ^ hx).count("1")
+        if dif > 16:
+            return False, None
+        if dif <= 8:
+            return True, "misma foto"
+    ay, ax = _anunciante(y), _anunciante(x)
+    if ay and ax and (ay == ax or ay in ax or ax in ay):
+        return True, "mismo anunciante"
+    if abs(y["area"] - x["area"]) < 0.05 and y["precio"] == x["precio"]:
+        return True, "mismos datos exactos"
+    return True, "datos casi iguales"
+
 # ---------------- Unión ----------------
 
 AMENIDADES = {
@@ -311,14 +384,18 @@ def main():
         x["precio_m2"] = round(x["precio"] / x["area"])
         sel.append(x)
 
-    # Duplicados entre portales y dentro del mismo portal: mismo barrio, área ±1.5 m2, precio ±3%
+    # Duplicados: el mismo apartamento publicado en varios portales o por varias inmobiliarias.
+    # Regla estricta: mismo barrio, mismas alcobas, baños y parqueaderos (si ambos los dicen), área casi idéntica (±1 m²),
+    # precio ±2 %, y a menos de 300 m si ambos avisos traen ubicación. Si los dos avisos tienen foto y las fotos
+    # principales son claramente distintas, NO se agrupan. Cada grupo queda con su nivel de certeza y el motivo.
     sel.sort(key=lambda x: (x["fuente"] != "Fincaraíz", x["precio_m2"]))
     grupos = []
     for x in sel:
         for g in grupos:
             y = g[0]
-            if (y["barrio"] == x["barrio"] and abs(y["area"] - x["area"]) <= 1.5 and abs(y["precio"] - x["precio"]) <= 0.03 * y["precio"]
-                    and (y.get("hab") in (None, "") or x.get("hab") in (None, "") or int(float(y["hab"])) == int(float(x["hab"])))):
+            ok, motivo = mismo_inmueble(y, x)
+            if ok:
+                x["_motivo"] = motivo
                 g.append(x)
                 break
         else:
@@ -335,7 +412,9 @@ def main():
         p = dict(g[0])
         p["ids"] = [y["id"] for y in g]
         p["avisos"] = [dict(fuente=y["fuente"], url=y["url"], anunciante=y.get("anunciante"), whatsapp=y.get("whatsapp"),
-                            telefono=y.get("telefono"), precio=y["precio"]) for y in g]
+                            telefono=y.get("telefono"), precio=y["precio"], area=y["area"], motivo=y.get("_motivo")) for y in g]
+        motivos = [y.get("_motivo") for y in g[1:]]
+        p["certeza_duplicado"] = None if len(g) == 1 else ("segura" if all(m in ("misma foto", "mismo anunciante") for m in motivos) else "probable")
         for k in AMENIDADES:
             p[k] = True if any(y.get(k) for y in g) else None
         for k in ("admin", "piso", "antiguedad", "estrato", "hab", "banos", "park", "img", "whatsapp", "telefono", "direccion"):
@@ -406,7 +485,7 @@ def bloque_wa(p, i=None):
 def escribir_salidas(outdir, inm, nuevos):
     vig = [p for p in inm if p.get("vigente")]
     campos = ["key", "ids", "barrio", "barrio_portal", "precio", "area", "precio_m2", "hab", "banos", "park", "admin", "antiguedad",
-              "estrato", "piso", "rango_antiguedad", "publicado", "ascensor", "club_house", "conjunto", "piscina", "direccion", "anunciante", "avisos", "primera_vez", "bajo_precio_desde", "vigente", "descripcion", "fuente", "titulo"]
+              "estrato", "piso", "certeza_duplicado", "rango_antiguedad", "publicado", "ascensor", "club_house", "conjunto", "piscina", "direccion", "anunciante", "avisos", "primera_vez", "bajo_precio_desde", "vigente", "descripcion", "fuente", "titulo"]
     data = [{k: p.get(k) for k in campos} for p in inm]
     json.dump(dict(actualizado=datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), total=len(vig), nuevos=len(nuevos), inmuebles=data),
               open(os.path.join(outdir, "data.json"), "w"), ensure_ascii=False)

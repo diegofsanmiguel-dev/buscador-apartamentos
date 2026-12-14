@@ -33,7 +33,9 @@ jobs:
 
       - name: Buscar en los portales
         if: github.event_name != 'push'
-        run: python3 buscador/buscar.py data
+        run: |
+          pip install --quiet pillow
+          python3 buscador/buscar.py data
 
       - name: Guardar el histórico en el repositorio
         if: github.event_name != 'push'
