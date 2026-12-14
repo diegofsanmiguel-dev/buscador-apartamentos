@@ -101,6 +101,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--mut)}
 <div class="bar"><div class="w">
 <div class="tabs" id="tabs"></div>
 <button type="button" id="tf" aria-expanded="false" aria-controls="filtros">Filtros</button>
+<button type="button" id="addb">+ Agregar aviso</button>
 <div id="filtros">
 <select id="fb" aria-label="Barrio"><option value="">Todos los barrios</option></select>
 <select id="ord" aria-label="Ordenar">
@@ -121,6 +122,20 @@ details summary{cursor:pointer;font-size:14px;color:var(--mut)}
 <span class="who" id="who"></span>
 </div></div>
 <main><div class="w">
+<form id="addf" hidden class="c" style="margin-bottom:12px">
+<h3>Agregar un aviso de Instagram, TikTok, Marketplace u otro</h3>
+<input id="a_url" type="url" required placeholder="Enlace del aviso (https://...)">
+<div class="row" style="flex-wrap:wrap">
+<select id="a_barrio"><option>Bella Suiza</option><option>Recodo del Country</option><option>La Carolina</option><option>La Calleja</option><option>Lisboa</option><option>Otro</option></select>
+<input id="a_precio" inputmode="numeric" placeholder="Precio en millones (ej. 950)" required>
+<input id="a_area" inputmode="decimal" placeholder="Área m²">
+<input id="a_hab" inputmode="numeric" placeholder="Alcobas">
+<input id="a_contacto" placeholder="Contacto o @cuenta">
+</div>
+<label><input type="checkbox" id="a_asc" checked> Tiene ascensor</label>
+<input id="a_notas" placeholder="Notas (opcional)">
+<div class="row"><button>Guardar</button><button type="button" id="a_cancel">Cancelar</button></div>
+</form>
 <form id="login" hidden style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
 <span>Para marcar estados y comentar, entra con tu correo y contraseña (o deja la contraseña vacía y te mando un enlace):</span>
 <input type="email" id="email" placeholder="tu@correo.com" required autocomplete="email">
@@ -172,6 +187,7 @@ function card(p){
   if(p.avisos.length>1)tags.push(p.certeza_duplicado==='segura'?`<span class="t dup">Mismo inmueble en ${p.avisos.length} avisos</span>`:`<span class="t dup">Posiblemente el mismo en ${p.avisos.length} avisos, verifica</span>`);
   if(p.bajo_precio_desde)tags.push(`<span class="t down">Bajó de ${M(p.bajo_precio_desde)}</span>`);
   if(p.vigente===false)tags.push('<span class="t">Ya no aparece</span>');
+  if(p.manual)tags.push('<span class="t new">Agregado a mano</span>');
   tags.push(`<span class="t">Visto desde ${esc(p.primera_vez)}</span>`);
   const facts=[`${n(p.hab)} hab · ${n(p.banos)} baños · ${n(p.park)} parq.`];
   const f2=[];if(p.admin)f2.push('Admin '+P(p.admin));f2.push('Antigüedad: '+esc(p.antiguedad||'sin dato'));if(p.estrato)f2.push('Estrato '+esc(p.estrato));if(p.piso)f2.push('Piso '+esc(p.piso));
@@ -229,6 +245,16 @@ document.addEventListener('submit',e=>{
   const k=c.dataset.k;const L=((S[k]||{}).comentarios||[]).slice();L.push({autor:nombre(),texto:v,fecha:today()});save(k,{comentarios:L});
 });
 ['#fb','#ord','#vec','#f_ant',...AM.map(([k])=>'#f_'+k)].forEach(s=>$(s).addEventListener('change',render));
+$('#addb').addEventListener('click',()=>{if(!user){$('#login').hidden=false;aviso('Entra con tu correo para agregar avisos.');window.scrollTo({top:0,behavior:'smooth'});return}$('#addf').hidden=!$('#addf').hidden;if(!$('#addf').hidden){window.scrollTo({top:0,behavior:'smooth'});$('#a_url').focus()}});
+$('#a_cancel').addEventListener('click',()=>{$('#addf').hidden=true});
+$('#addf').addEventListener('submit',async e=>{e.preventDefault();e.stopPropagation();
+  const n=v=>{const x=parseFloat(String(v).replace(/\./g,'').replace(',','.'));return isNaN(x)?null:x};
+  const url=$('#a_url').value.trim();if(!/^https:\/\//.test(url)){aviso('El enlace debe empezar por https://');return}
+  let precio=n($('#a_precio').value);if(precio&&precio<100000)precio=precio*1e6;
+  const row={url,fuente:fuenteDe(url),barrio:$('#a_barrio').value,precio,area:n($('#a_area').value),hab:n($('#a_hab').value),contacto:$('#a_contacto').value.trim()||null,ascensor:$('#a_asc').checked,notas:$('#a_notas').value.trim()||null,creado_por:nombre()};
+  const {data,error}=await sb.from('manuales').insert(row).select();
+  if(error){aviso('No se pudo guardar: '+error.message+(/relation|does not exist/.test(error.message)?' (falta crear la tabla en Supabase)':''));return}
+  MAN=MAN.concat(data);mezclar();$('#addf').reset();$('#addf').hidden=true;aviso('Aviso agregado.');});
 $('#tf').addEventListener('click',()=>{const o=$('#filtros').classList.toggle('open');$('#tf').setAttribute('aria-expanded',o)});
 const contarFiltros=()=>{const n=['#fb','#f_ant','#f_conjunto','#f_club_house','#f_piscina'].filter(s=>$(s).value).length+($('#f_ascensor').value!=='si'?1:0)+($('#vec').checked?1:0);$('#tf').textContent=n?`Filtros (${n})`:'Filtros'};
 document.addEventListener('change',e=>{if(e.target.closest('#filtros'))contarFiltros()});
@@ -239,7 +265,7 @@ $('#login').addEventListener('submit',async e=>{e.preventDefault();e.stopPropaga
   const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
   $('#lmsg').textContent=error?'Error: '+(/rate limit/i.test(error.message)?'Supabase ya mandó muchos correos esta hora; usa contraseña o intenta más tarde.':error.message):'Listo: revisa tu correo y abre el enlace en este mismo aparato.'});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
-  D=j.inmuebles;ultima=D.reduce((m,p)=>p.primera_vez>m?p.primera_vez:m,'');primera=D.reduce((m,p)=>p.primera_vez<m?p.primera_vez:m,ultima);
+  BASE=j.inmuebles;D=BASE.concat(MAN.map(aCard));ultima=D.reduce((m,p)=>p.primera_vez>m?p.primera_vez:m,'');primera=D.reduce((m,p)=>p.primera_vez<m?p.primera_vez:m,ultima);
   const vig=D.filter(p=>p.vigente!==false&&!p.barrio.startsWith('Vecino')&&p.ascensor);
   const bs=[...new Set(D.map(p=>p.barrio))].sort((a,b)=>a.startsWith('Vecino')-b.startsWith('Vecino')||a.localeCompare(b));
   $('#fb').innerHTML+=bs.map(b=>`<option>${esc(b)}</option>`).join('');
@@ -248,6 +274,12 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
   $('#upd').textContent='Última búsqueda: '+j.actualizado;
   render();
 }).catch(()=>{$('#msg').textContent='No se pudieron cargar los apartamentos.'});
+let BASE=[],MAN=[];
+const fuenteDe=u=>{try{const h=new URL(u).hostname.replace('www.','');return /instagram/.test(h)?'Instagram':/tiktok/.test(h)?'TikTok':/facebook|fb\./.test(h)?'Facebook':h}catch(_){return 'Enlace'}};
+function aCard(m){const precio=+m.precio||0,area=+m.area||0;return {key:'MAN-'+m.id,ids:['MAN-'+m.id],manual:true,barrio:m.barrio||'Otro',precio,area,precio_m2:area?Math.round(precio/area):0,hab:m.hab,banos:null,park:null,ascensor:!!m.ascensor,
+  avisos:[{fuente:m.fuente||fuenteDe(m.url),url:m.url,anunciante:m.contacto||('agregado por '+(m.creado_por||'')),precio}],primera_vez:(m.created_at||'').slice(0,10),publicado:(m.created_at||'').slice(0,10),vigente:true,descripcion:m.notas||'',rango_antiguedad:'Sin dato'}}
+function mezclar(){D=BASE.concat(MAN.map(aCard));if(D.length)render()}
+async function cargarManuales(){const {data,error}=await sb.from('manuales').select('*');if(!error){MAN=data;mezclar()}}
 async function cargarEstados(){
   const {data,error}=await sb.from('estado').select('key,estado,comentarios');
   if(error){$('#msg').textContent='No se pudieron leer los estados: '+error.message;return}
@@ -263,7 +295,7 @@ async function cargarEstados(){
     if(user){const m=await sb.from('miembros').select('nombre').eq('email',user.email.toLowerCase()).maybeSingle();
       if(!m.data){$('#who').textContent='Tu correo ('+user.email+') no está autorizado.';aviso(m.error?'Error de permisos en Supabase: '+m.error.message:'Tu correo '+user.email+' no está en la tabla miembros de Supabase.');return}
       miNombre=m.data.nombre;$('#who').innerHTML=`${esc(miNombre)} · <button type="button" id="salir">Salir</button>`;
-      await cargarEstados();
+      await cargarEstados();await cargarManuales();
       sb.channel('estado').on('postgres_changes',{event:'*',schema:'public',table:'estado'},p=>{const r=p.new;if(r&&r.key){S[r.key]={estado:r.estado,comentarios:r.comentarios||[]};render()}}).subscribe();
     }};
   const {data:{session}}=await sb.auth.getSession();await upd(session);
