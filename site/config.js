@@ -1,6 +1,6 @@
 // Configuración de la página. La clave "anon" de Supabase es pública por diseño:
 // la seguridad la dan las reglas (RLS) de supabase.sql, que solo dejan leer y escribir a los correos de la tabla "miembros".
 window.APP_CONFIG = {
-  supabaseUrl: "",       // p. ej. https://xxxx.supabase.co
+  supabaseUrl: "https://bfxojsksavjxauqqbujp.supabase.co",       // p. ej. https://xxxx.supabase.co
   supabaseAnonKey: ""    // Project Settings → API → anon public
 };
