@@ -258,7 +258,7 @@ async function cargarEstados(){
   if(!window.supabase||!c.supabaseUrl||!c.supabaseAnonKey){$('#who').textContent='Estados desactivados (falta configurar Supabase)';return}
   sb=window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey);
   const upd=async session=>{user=session&&session.user||null;
-    $('#login').hidden=!!user;
+    $('#login').hidden=true;
     $('#who').innerHTML=user?`${esc(nombre())} · <button type="button" id="salir">Salir</button>`:'';
     if(user){const m=await sb.from('miembros').select('nombre').eq('email',user.email.toLowerCase()).maybeSingle();
       if(!m.data){$('#who').textContent='Tu correo ('+user.email+') no está autorizado.';aviso(m.error?'Error de permisos en Supabase: '+m.error.message:'Tu correo '+user.email+' no está en la tabla miembros de Supabase.');return}
