@@ -68,7 +68,27 @@ main{padding:16px}
 .who{margin-left:auto;font-size:14px;color:var(--mut)}
 footer{padding:24px 16px;color:var(--mut);font-size:14px}
 details summary{cursor:pointer;font-size:14px;color:var(--mut)}
-@media(max-width:600px){.who{margin-left:0}}
+#filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#tf{display:none}
+@media(max-width:700px){
+ header{padding:16px 12px 12px}header h1{font-size:26px}header p{font-size:14px}
+ .kpis{gap:6px 18px;margin-top:10px}.kpis div b{font-size:22px}.kpis div span{font-size:13px}
+ .bar{padding:6px 10px}.bar .w{gap:6px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+ .tabs button{flex:none;min-height:36px;padding:4px 10px;font-size:14px}
+ #tf{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;font-size:14px}
+ #filtros{display:none;width:100%;max-height:60vh;overflow:auto;padding:6px 0}
+ #filtros.open{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #filtros select,#filtros button{min-height:40px;font-size:16px;padding:6px 8px;width:100%}
+ #filtros label{grid-column:1/-1;font-size:15px}
+ .who{margin-left:auto;font-size:13px}
+ main{padding:10px}.grid{gap:10px}
+ .c{padding:12px;gap:6px}.c h3{font-size:19px}.pm b{font-size:18px}
+ .t{font-size:12px}.facts{font-size:14px}.links{font-size:13px}
+ .st{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.st button{min-height:38px;padding:4px 2px;font-size:12px}
+ .row button,.row a{min-height:36px;font-size:13px;padding:4px 10px}
+ .cm input,.cm button{min-height:38px;padding:6px 8px}
+}
 </style>
 </head>
 <body>
@@ -79,6 +99,8 @@ details summary{cursor:pointer;font-size:14px;color:var(--mut)}
 </div></header>
 <div class="bar"><div class="w">
 <div class="tabs" id="tabs"></div>
+<button type="button" id="tf" aria-expanded="false" aria-controls="filtros">Filtros</button>
+<div id="filtros">
 <select id="fb" aria-label="Barrio"><option value="">Todos los barrios</option></select>
 <select id="ord" aria-label="Ordenar">
 <option value="pm">Mejor precio por m²</option>
@@ -94,6 +116,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--mut)}
 <select id="f_piscina" aria-label="Piscina"><option value="">Piscina: todos</option><option value="si">Con piscina</option><option value="no">Sin piscina / sin dato</option></select>
 <select id="f_ant" aria-label="Antigüedad"><option value="">Antigüedad: todas</option><option>Menos de 10 años</option><option>10 a 20 años</option><option>Más de 15-20 años</option><option>Más de 30 años</option><option>Remodelado</option><option>Sin dato</option></select>
 <button id="reset" type="button">Quitar filtros</button>
+</div>
 <span class="who" id="who"></span>
 </div></div>
 <main><div class="w">
@@ -204,7 +227,10 @@ document.addEventListener('submit',e=>{
   const k=c.dataset.k;const L=((S[k]||{}).comentarios||[]).slice();L.push({autor:nombre(),texto:v,fecha:today()});save(k,{comentarios:L});
 });
 ['#fb','#ord','#vec','#f_ant',...AM.map(([k])=>'#f_'+k)].forEach(s=>$(s).addEventListener('change',render));
-$('#reset').addEventListener('click',()=>{$('#fb').value='';$('#f_ant').value='';AM.forEach(([k])=>$('#f_'+k).value=k==='ascensor'?'si':'');$('#vec').checked=false;render()});
+$('#tf').addEventListener('click',()=>{const o=$('#filtros').classList.toggle('open');$('#tf').setAttribute('aria-expanded',o)});
+const contarFiltros=()=>{const n=['#fb','#f_ant','#f_conjunto','#f_club_house','#f_piscina'].filter(s=>$(s).value).length+($('#f_ascensor').value!=='si'?1:0)+($('#vec').checked?1:0);$('#tf').textContent=n?`Filtros (${n})`:'Filtros'};
+document.addEventListener('change',e=>{if(e.target.closest('#filtros'))contarFiltros()});
+$('#reset').addEventListener('click',()=>{$('#fb').value='';$('#f_ant').value='';AM.forEach(([k])=>$('#f_'+k).value=k==='ascensor'?'si':'');$('#vec').checked=false;contarFiltros();render()});
 $('#login').addEventListener('submit',async e=>{e.preventDefault();e.stopPropagation();if(!sb)return;
   const email=$('#email').value.trim(),pw=$('#pass').value;
   if(pw){const {error}=await sb.auth.signInWithPassword({email,password:pw});$('#lmsg').textContent=error?'Error: '+(error.message==='Invalid login credentials'?'correo o contraseña incorrectos':error.message):'';return}
