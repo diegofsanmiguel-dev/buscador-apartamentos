@@ -372,7 +372,7 @@ def main():
             x["precio"] = x["precio"] or 0
             x["area"] = x["area"] or 0
             x["hab"] = x.get("hab") or 3
-        elif not x["precio"] or not x["area"] or x["precio"] < 200_000_000 or x["precio"] > PRECIO_MAX:
+        elif not x["precio"] or not x["area"] or x["area"] <= AREA_MIN or x["precio"] < 200_000_000 or x["precio"] > PRECIO_MAX:
             continue
         try:
             if int(float(x.get("hab"))) < MIN_HAB:
